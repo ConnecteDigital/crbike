@@ -21,7 +21,7 @@ export const consertos: Item[] = [
   { icon: 'brake', foto: 'freios', nome: 'Freios', resumo: 'Regulagem e troca de sapatas, cabos e manetes. Freio que chia ou não segura.' },
   { icon: 'gear', foto: 'marchas-e-cambio', nome: 'Marchas e câmbio', resumo: 'Regulagem de câmbio, troca de passador e de cabos. Marcha que pula ou não entra.' },
   { icon: 'wheel', foto: 'rodas-e-raios', nome: 'Rodas e pneus', resumo: 'Aros, pneus e câmaras novos, centragem de aro empenado, troca de raios e manutenção de cubos.' },
-  { icon: 'drop', foto: 'limpeza-e-lubrificacao', nome: 'Limpeza e lubrificação', resumo: 'Bike limpa e lubrificada roda mais leve e dura mais.' },
+  { icon: 'drop', foto: 'limpeza-e-lubrificacao', nome: 'Lavagem e lubrificação', resumo: 'Lavagem completa da bike e lubrificação da transmissão: roda mais leve e dura mais.' },
   { icon: 'box', foto: 'montagem-de-bike', nome: 'Montagem de bike', resumo: 'Montamos a bike que veio na caixa, com tudo regulado e pronto para pedalar.' },
   { icon: 'seat', foto: 'ajustes-e-regulagens', nome: 'Ajustes e regulagens', resumo: 'Altura de selim e guidão, folga de direção e movimento central.' },
 ];

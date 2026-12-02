@@ -18,6 +18,10 @@ const faq = [
     a: 'Trabalhamos com bicicletas urbanas, de passeio e infantis. Se tiver dúvida sobre a sua, mande uma foto no WhatsApp.',
   },
   {
+    q: 'Vocês buscam a bike em casa?',
+    a: 'Sim. Com o sistema leva e traz, buscamos a bike na sua residência e devolvemos depois do serviço. Chame no WhatsApp para combinar o dia e o horário.',
+  },
+  {
     q: 'Quanto tempo demora o conserto?',
     a: 'Depende do serviço e das peças necessárias. Mande uma mensagem contando o problema e informamos o prazo para o seu caso.',
   },
@@ -47,7 +51,7 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
 ---
 
 <Base
-  title="Bicicletaria no ABC Paulista | Conserto, Bikes e Peças | CR Bike Shop"
+  title="Bicicletaria no ABC | Vendas, Conserto e Leva e Traz | CR Bike Shop"
   description={site.description}
   schema={[faqSchema(faq)]}
 >
@@ -73,13 +77,13 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
     <div class="container hero-center">
       <img class="hero-logo" src="/logo-320.webp" srcset="/logo-320.webp 1x, /logo-512.webp 2x" width="170" height="170" alt="" fetchpriority="high" />
       <span class="eyebrow">Desde 1999 · Mão de obra especializada</span>
-      <h1>Conserto, venda de bikes, <em>acessórios e peças</em></h1>
-      <p class="hero-lead">Revisão, pneu furado, freio e marcha: sua bike pronta para rodar. E bikes urbanas, de passeio e infantis para você e sua família.</p>
+      <h1>Vendas e consertos de bike, <em>acessórios e peças</em></h1>
+      <p class="hero-lead">Trabalhamos com lavagem e revisão, com o sistema <strong>leva e traz</strong>: buscamos a sua bike em casa e devolvemos pronta para rodar.</p>
       <CtaButtons />
       <ul class="hero-badges">
+        <li><Icon name="route" size={22} /> <span>Leva e traz</span></li>
         <li><Icon name="wrench" size={22} /> <span>Oficina</span></li>
         <li><Icon name="bike" size={22} /> <span>Bikes</span></li>
-        <li><Icon name="helmet" size={22} /> <span>Acessórios e roupas</span></li>
       </ul>
     </div>
   </section>
@@ -242,7 +246,7 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
       <div class="features features-4">
         <div class="feature"><Icon name="clock" size={30} /><div><h3>Desde 1999</h3><p>Experiência de quem conserta bicicletas há mais de duas décadas.</p></div></div>
         <div class="feature"><Icon name="wrench" size={30} /><div><h3>Mão de obra especializada</h3><p>Conserto, revisão e regulagem feitos por quem entende de bike.</p></div></div>
-        <div class="feature"><Icon name="box" size={30} /><div><h3>Peças na loja</h3><p>Peças de reposição para instalar na hora ou levar para casa.</p></div></div>
+        <div class="feature"><Icon name="route" size={30} /><div><h3>Leva e traz</h3><p>Buscamos a bike na sua casa e devolvemos depois do serviço. Você não precisa sair de casa.</p></div></div>
         <div class="feature"><Icon name="kid" size={30} /><div><h3>Para toda a família</h3><p>Bikes urbanas, de passeio e infantis, com ajuda para escolher o tamanho.</p></div></div>
       </div>
     </div>
@@ -275,12 +279,12 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
           <p>Conte o problema da bike ou o que você procura. Uma foto ajuda bastante.</p>
         </div>
         <div class="step-card">
-          <h3>Traga a bike na loja</h3>
-          <p>Avaliamos a bike e explicamos o que precisa ser feito.</p>
+          <h3>Buscamos a sua bike</h3>
+          <p>Pelo leva e traz, pegamos a bike na sua casa. Se preferir, é só trazer na loja.</p>
         </div>
         <div class="step-card">
-          <h3>Bike pronta para rodar</h3>
-          <p>Consertamos, regulamos e testamos antes de entregar.</p>
+          <h3>Devolvemos pronta para rodar</h3>
+          <p>Lavamos, consertamos, regulamos, testamos e levamos de volta até você.</p>
         </div>
       </div>
     </div>
@@ -309,5 +313,5 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
     </div>
   </section>
 
-  <CtaBand title="Fale com a CR Bike Shop" text="Conserto, bikes, acessórios ou peças: mande uma mensagem no WhatsApp." />
+  <CtaBand title="Fale com a CR Bike Shop" text="Conserto, lavagem, revisão com leva e traz, bikes, acessórios e peças: mande uma mensagem no WhatsApp." />
 </Base>
