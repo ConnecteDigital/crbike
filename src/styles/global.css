@@ -651,3 +651,13 @@ section[id], .service-group[id] { scroll-margin-top: 110px; }
 }
 .txt-curto { display: none; }
 @media (max-width: 640px) { .bike-card .txt-longo { display: none; } .bike-card .txt-curto { display: inline; } }
+/* venda: 5 cards */
+.bikes-grid { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.bike-card { padding: 22px 16px; }
+.bike-photo { margin: -22px -16px 12px !important; }
+.bike-card h3 { font-size: 1.35rem; }
+.bike-card p { font-size: .95rem; }
+@media (max-width: 1200px) { .bikes-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) { .bikes-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .bike-photo { margin: -16px -14px 10px !important; } .bike-card { padding: 16px 14px; } }
+@media (max-width: 1450px) and (min-width: 1201px) { .bike-card .txt-longo { display: none; } .bike-card .txt-curto { display: inline; } }

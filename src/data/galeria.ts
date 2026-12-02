@@ -9,6 +9,7 @@ export type Midia =
 export const galeria: Midia[] = [
   { tipo: 'video', arquivo: 'tour-pela-loja', legenda: 'Tour pela loja: fachada, peças, oficina e bikes', vertical: true },
   { tipo: 'foto', arquivo: 'loja-painel', legenda: 'Nossa loja, com o painel iluminado da CR Bike Shop', vertical: true, proporcao: 0.750 },
+  { tipo: 'foto', arquivo: 'loja-corredor-bikes', legenda: 'Corredor da loja com bikes de todos os tamanhos', vertical: true, proporcao: 0.562 },
   { tipo: 'foto', arquivo: 'oficina-mtb', legenda: 'Mountain bike full suspension na oficina', vertical: true, proporcao: 0.734 },
   { tipo: 'foto', arquivo: 'cliente-bike-preta', legenda: 'Mais um cliente saindo de bike nova', vertical: true, proporcao: 0.750 },
   { tipo: 'video', arquivo: 'galpao-estoque', legenda: 'Nosso galpão: estoque de bicicletas', vertical: true },
@@ -17,6 +18,7 @@ export const galeria: Midia[] = [
   { tipo: 'foto', arquivo: 'cliente-bike-vermelha', legenda: 'Bike nova entregue, pronta para rodar', vertical: true, proporcao: 0.750 },
   { tipo: 'video', arquivo: 'vitrine-de-bikes', legenda: 'Bikes à venda na loja', vertical: true },
   { tipo: 'foto', arquivo: 'loja-vitrine', legenda: 'Vitrine com bikes de vários modelos e tamanhos', vertical: true, proporcao: 0.750 },
+  { tipo: 'video', arquivo: 'quadros-expostos', legenda: 'Quadros expostos na loja', vertical: true },
   { tipo: 'foto', arquivo: 'cliente-bike-azul', legenda: 'Cliente aprovou a bike nova', vertical: true, proporcao: 0.750 },
   { tipo: 'foto', arquivo: 'cliente-bike-vermelha-adulto', legenda: 'Bike para o dia a dia, com marchas', vertical: true, proporcao: 0.562 },
   { tipo: 'foto', arquivo: 'primeira-bike', legenda: 'A primeira bike, com rodinhas e cestinha', vertical: true, proporcao: 0.750 },
