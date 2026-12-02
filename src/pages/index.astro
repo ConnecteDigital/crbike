@@ -7,6 +7,8 @@ import Icon from '../components/Icon.astro';
 import { site, whatsappUrl } from '../data/site';
 import { consertos, bikes, acessorios, pecas } from '../data/servicos';
 import { cidades } from '../data/bairros';
+import { galeria } from '../data/galeria';
+import Carrossel from '../components/Carrossel.astro';
 import { faqSchema } from '../data/schema';
 
 const faq = [
@@ -83,11 +85,28 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
       </div>
       <div class="services-grid">
         {consertos.map((s) => (
-          <a class="service-card" href={wa(`Preciso de: ${s.nome}.`)} target="_blank" rel="noopener">
+          <a class="service-card has-media" href={wa(`Preciso de: ${s.nome}.`)} target="_blank" rel="noopener">
+            {s.foto ? (
+              <span class="service-media">
+                <img
+                  src={`/fotos/${s.foto}-480.webp`}
+                  srcset={`/fotos/${s.foto}-480.webp 480w, /fotos/${s.foto}-800.webp 800w`}
+                  sizes="(max-width: 700px) 120px, 300px"
+                  width="480"
+                  height="360"
+                  alt={`${s.nome}: serviço da ${site.name}`}
+                  loading="lazy"
+                  decoding="async"
+                  style={s.pos ? `object-position:${s.pos}` : undefined}
+                />
+              </span>
+            ) : (
+              <span class="service-media service-media-icon"><Icon name={s.icon} size={64} /></span>
+            )}
             <span class="service-icon"><Icon name={s.icon} size={28} /></span>
             <h3 class="card-title">{s.nome}</h3>
             <p>{s.resumo}</p>
-            <span class="service-more"><Icon name="whatsapp" size={18} /> Pedir no WhatsApp</span>
+            <span class="btn btn-wa btn-card"><Icon name="whatsapp" size={20} /> Pedir no WhatsApp</span>
           </a>
         ))}
       </div>
@@ -170,6 +189,21 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
       </div>
     </div>
   </section>
+
+  {
+    galeria.length > 0 && (
+      <section class="section section-dark" id="a-loja">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Conheça a loja</span>
+            <h2>Por dentro da {site.name}</h2>
+            <p>A loja, a oficina, o atendimento e os trabalhos que fazemos no dia a dia. Arraste para o lado para ver mais.</p>
+          </div>
+          <Carrossel itens={galeria} />
+        </div>
+      </section>
+    )
+  }
 
   <section class="section section-soft" id="como-funciona">
     <div class="container">

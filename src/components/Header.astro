@@ -2,11 +2,13 @@
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { site, whatsappUrl } from '../data/site';
+import { galeria } from '../data/galeria';
 
 const links = [
   { href: '#oficina', label: 'Oficina' },
   { href: '#bikes', label: 'Bikes' },
   { href: '#acessorios', label: 'Acessórios e peças' },
+  ...(galeria.length ? [{ href: '#a-loja', label: 'A loja' }] : []),
   { href: '#duvidas', label: 'Dúvidas' },
 ];
 ---

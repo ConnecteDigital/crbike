@@ -551,3 +551,53 @@ section[id], .service-group[id] { scroll-margin-top: 110px; }
 .btn-call:hover,
 .hero .btn-call:hover,
 .cta-band .btn-call:hover { background: #c51e23; border-color: #c51e23; }
+
+/* cards de serviço com foto (ou ícone no mesmo espaço) */
+.service-card.has-media { padding-top: 0; overflow: hidden; }
+.service-media { display: block; margin: 0 -24px; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-soft); }
+.service-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.service-card:hover .service-media img { transform: scale(1.05); }
+.service-media-icon { display: grid; place-items: center; color: rgba(42, 168, 255, .8); background: radial-gradient(80% 90% at 50% 30%, var(--dark-800), var(--dark-900)); }
+.service-card.has-media .service-icon { margin-top: -26px; position: relative; box-shadow: 0 0 0 4px #fff; }
+.service-card p { flex: 1; }
+.btn-card { margin-top: 16px; width: 100%; padding: 13px 18px; font-size: 1.05rem; }
+.service-card:hover .btn-card { background: var(--wa-hover); transform: translateY(-2px); }
+@media (max-width: 700px) {
+  .service-card.has-media { display: grid; grid-template-columns: 104px 1fr; column-gap: 14px; row-gap: 2px; padding: 0; align-items: stretch; }
+  .service-card.has-media .service-media { grid-row: 1 / span 3; margin: 0; aspect-ratio: auto; height: 100%; min-height: 112px; }
+  .service-card.has-media .service-media-icon svg { width: 40px; height: 40px; }
+  .service-card.has-media .service-icon { display: none; }
+  .service-card.has-media .card-title { margin: 12px 12px 0 0; }
+  .service-card.has-media p { margin-right: 12px; }
+  .service-card.has-media .btn-card { margin: 8px 12px 12px 0; width: auto; padding: 10px 14px; font-size: .95rem; gap: 8px; }
+  .service-card.has-media .btn-card svg { width: 18px; height: 18px; }
+}
+
+/* carrossel "Conheça a loja" */
+.carrossel { position: relative; }
+.car-track {
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding-bottom: 6px; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.car-track::-webkit-scrollbar { display: none; }
+.car-slide { flex: 0 0 min(560px, 86%); margin: 0; scroll-snap-align: start; border-radius: 18px; overflow: hidden; background: var(--dark-800); position: relative; aspect-ratio: 4 / 3; }
+.car-slide.car-vertical { flex-basis: min(320px, 62%); aspect-ratio: 9 / 16; }
+.car-slide img, .car-video-el { width: 100%; height: 100%; object-fit: cover; display: block; }
+.car-video-el { background: #000; object-fit: contain; }
+.car-slide figcaption { position: absolute; inset: auto 0 0 0; padding: 40px 16px 14px; background: linear-gradient(transparent, rgba(5, 6, 8, .85)); color: #fff; font-weight: 600; font-size: .95rem; pointer-events: none; }
+.car-video { all: unset; cursor: pointer; display: block; width: 100%; height: 100%; position: relative; }
+.car-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--m-red); color: #fff; box-shadow: 0 10px 30px -6px rgba(227, 38, 43, .8);
+  transition: transform .2s ease;
+}
+.car-video:hover .car-play, .car-video:focus-visible .car-play { transform: translate(-50%, -50%) scale(1.08); }
+.car-tag { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(0, 0, 0, .6); color: #fff; font: 700 .8rem/1.2 var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
+.car-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; color: var(--muted-on-dark); }
+.car-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .06); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.car-btn:hover { background: var(--brand-500); color: var(--on-brand); border-color: var(--brand-500); }
+.car-btn .flip { transform: rotate(180deg); }
+.car-count b { color: #fff; }
+/* todos os slides com a mesma altura; a largura segue o formato (foto deitada ou vídeo em pé) */
+.car-slide { flex: 0 0 auto; height: clamp(300px, 56vw, 460px); width: auto; max-width: 86vw; }
+.car-slide.car-vertical { flex-basis: auto; }

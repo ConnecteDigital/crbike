@@ -4,6 +4,10 @@ export interface Item {
   nome: string;
   resumo: string;
   icon: IconName;
+  // Foto em public/fotos/<foto>-480.webp e -800.webp (opcional; sem foto, aparece o ícone)
+  foto?: string;
+  // Enquadramento da foto no card (CSS object-position)
+  pos?: string;
 }
 
 // Oficina: consertos e manutenção (bikes urbanas, de passeio e infantis)
