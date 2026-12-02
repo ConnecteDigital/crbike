@@ -9,6 +9,7 @@ import { consertos, bikes, roupas, acessorios, pecas } from '../data/servicos';
 import { cidades } from '../data/bairros';
 import { galeria } from '../data/galeria';
 import Carrossel from '../components/Carrossel.astro';
+import IntroVideo from '../components/IntroVideo.astro';
 import { faqSchema } from '../data/schema';
 
 const faq = [
@@ -50,6 +51,23 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
   description={site.description}
   schema={[faqSchema(faq)]}
 >
+  <script slot="head" is:inline>
+    // Decide antes da primeira pintura se a abertura vai rodar (1x por sessão)
+    (function () {
+      try {
+        if (sessionStorage.getItem('introVista')) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (/[?&]semIntro/.test(location.search)) return;
+        var root = document.documentElement;
+        root.classList.add('intro-on');
+        // trava de segurança: se a abertura não começar, o site aparece
+        setTimeout(function () {
+          if (!root.classList.contains('intro-ready')) root.classList.remove('intro-on');
+        }, 4000);
+      } catch (e) {}
+    })();
+  </script>
+  <IntroVideo slot="top" />
   <section class="hero hero-home" id="inicio">
     <div class="m-stripes" aria-hidden="true"></div>
     <div class="container hero-center">
