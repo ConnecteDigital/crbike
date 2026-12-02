@@ -24,7 +24,7 @@ export const site = {
   // Marcas vendidas na loja (aparecem no site quando preenchidas). Ex.: ['Caloi', 'Houston']
   marcas: [] as string[],
   description:
-    'Bicicletaria no ABC Paulista: conserto e revisão de bikes, venda de bicicletas urbanas, de passeio e infantis, acessórios e peças. Chame no WhatsApp.',
+    'Bicicletaria no ABC Paulista desde 1999: conserto e revisão de bikes com mão de obra especializada, venda de bicicletas urbanas, de passeio e infantis, acessórios e peças. Chame no WhatsApp.',
 };
 
 export const DEFAULT_WHATSAPP_MESSAGE = 'Olá! Vim pelo site da CR Bike Shop.';

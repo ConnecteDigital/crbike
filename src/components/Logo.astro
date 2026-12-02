@@ -1,17 +1,23 @@
 ---
-// Logo provisório em código (troque pelo logo oficial quando o cliente enviar).
+// Logo oficial (public/logo-*.webp) + nome ao lado para leitura em tamanho pequeno.
 import { site } from '../data/site';
 interface Props {
   size?: 'sm' | 'lg';
+  showName?: boolean;
 }
-const { size = 'sm' } = Astro.props;
+const { size = 'sm', showName = true } = Astro.props;
+const px = size === 'lg' ? 140 : 52;
 ---
 
-<span class:list={['logo', `logo-${size}`]} aria-label={site.name}>
-  <span class="logo-mark" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="5.5" cy="16.5" r="3.5" /><circle cx="18.5" cy="16.5" r="3.5" /><path d="M5.5 16.5L9 9h6l3.5 7.5" /><path d="M9 9l3.5 7.5L15 9" /><path d="M8 6h3M15 9l-1-3h2.5" />
-    </svg>
-  </span>
-  <span class="logo-text" aria-hidden="true"><b>CR</b> Bike Shop</span>
+<span class:list={['logo', `logo-${size}`]}>
+  <img
+    src={size === 'lg' ? '/logo-320.webp' : '/logo-160.webp'}
+    srcset={size === 'lg' ? '/logo-320.webp 1x, /logo-512.webp 2x' : '/logo-160.webp 1x, /logo-320.webp 2x'}
+    width={px}
+    height={px}
+    alt={`Logo ${site.name}`}
+    loading={size === 'lg' ? 'lazy' : 'eager'}
+    decoding="async"
+  />
+  {showName && <span class="logo-text">{site.name}</span>}
 </span>
