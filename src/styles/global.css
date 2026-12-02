@@ -612,3 +612,21 @@ section[id], .service-group[id] { scroll-margin-top: 110px; }
   .service-card.has-media { grid-template-columns: 132px 1fr; column-gap: 12px; }
   .service-card.has-media .service-media { margin: 12px 0 12px 12px; height: auto; min-height: 0; aspect-ratio: 4 / 3; align-self: start; border-radius: 10px; }
 }
+
+/* foto inteira, sem cortar pessoas nem bikes: fundo desfocado preenche as sobras */
+.service-media, .bike-photo { position: relative; }
+.is-inteira .media-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(18px) brightness(.75); transform: scale(1.15); }
+.is-inteira img:not(.media-bg) { position: relative; object-fit: contain !important; }
+.service-card:hover .is-inteira img { transform: none; }
+/* venda: 4 cards */
+.bikes-grid { grid-template-columns: repeat(4, 1fr); }
+.bike-photo { margin: -28px -28px 14px; }
+.bike-card { padding: 28px 22px; }
+.bike-card h3 { font-size: 1.55rem; }
+.bike-card .btn { padding: 13px 16px; font-size: 1rem; width: 100%; }
+@media (max-width: 1100px) { .bikes-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .bikes-grid { grid-template-columns: 1fr; } }
+.bike-photo { margin: -28px -22px 14px; }
+@media (max-width: 900px) { .bike-photo { margin: -20px -20px 12px; } }
+.bike-photo { aspect-ratio: 1 / 1; }
+@media (max-width: 640px) { .bike-photo { aspect-ratio: 4 / 5; } }

@@ -14,7 +14,11 @@ const { itens } = Astro.props;
   <div class="car-track" tabindex="0" aria-label="Fotos e vídeos da loja">
     {
       itens.map((m, i) => (
-        <figure class:list={['car-slide', { 'car-vertical': m.tipo === 'video' && m.vertical, 'car-retrato': m.tipo === 'foto' && m.vertical }]} data-index={i}>
+        <figure
+          class:list={['car-slide', { 'car-vertical': m.tipo === 'video' && m.vertical, 'car-retrato': m.tipo === 'foto' && m.vertical }]}
+          style={m.tipo === 'foto' && m.proporcao ? `aspect-ratio:${m.proporcao}` : undefined}
+          data-index={i}
+        >
           {m.tipo === 'foto' ? (
             <img
               src={`/galeria/${m.arquivo}-640.webp`}
