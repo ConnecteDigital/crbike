@@ -1,0 +1,205 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappUrl } from '../data/site';
+import { consertos, bikes, acessorios, pecas } from '../data/servicos';
+import { cidades } from '../data/bairros';
+import { faqSchema } from '../data/schema';
+
+const faq = [
+  {
+    q: 'Que tipo de bike vocês consertam?',
+    a: 'Trabalhamos com bicicletas urbanas, de passeio e infantis. Se tiver dúvida sobre a sua, mande uma foto no WhatsApp.',
+  },
+  {
+    q: 'Quanto tempo demora o conserto?',
+    a: 'Depende do serviço e das peças necessárias. Mande uma mensagem contando o problema e informamos o prazo para o seu caso.',
+  },
+  {
+    q: 'Como sei se a minha bike precisa de revisão?',
+    a: 'Freio que chia ou não segura, marcha pulando, corrente fazendo barulho, pneu que esvazia rápido ou a bike que ficou muito tempo parada: tudo isso é sinal de que está na hora de uma revisão.',
+  },
+  {
+    q: 'Qual o tamanho de bike infantil para o meu filho?',
+    a: 'Como referência, aro 12 costuma servir para crianças de 3 a 5 anos, aro 16 de 5 a 7, aro 20 de 7 a 10 e aro 24 a partir dos 10 anos. A altura da criança é o que manda: traga ela na loja para experimentar.',
+  },
+  {
+    q: 'Vocês montam bike comprada pela internet?',
+    a: 'Sim. Fazemos a montagem completa da bike que veio na caixa, com freios e marchas regulados.',
+  },
+  {
+    q: 'Vendem peças avulsas?',
+    a: 'Sim. Vendemos peças de reposição como pneus, câmaras, correntes, freios, selins, pedais e manoplas. Se quiser, já fazemos a instalação.',
+  },
+  {
+    q: 'Onde fica a loja?',
+    a: `A ${site.name} fica na mesma loja da CR Chaveiro, no ${site.regiao}. Chame no WhatsApp para receber a localização.`,
+  },
+];
+
+const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. ${texto}`);
+---
+
+<Base
+  title="Bicicletaria no ABC Paulista | Conserto, Bikes e Peças | CR Bike Shop"
+  description={site.description}
+  schema={[faqSchema(faq)]}
+>
+  <section class="hero hero-home" id="inicio">
+    <svg class="hero-key" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="5.5" cy="16.5" r="3.5" /><circle cx="18.5" cy="16.5" r="3.5" /><path d="M5.5 16.5L9 9h6l3.5 7.5" /><path d="M9 9l3.5 7.5L15 9" /><path d="M8 6h3M15 9l-1-3h2.5" />
+    </svg>
+    <div class="container hero-center">
+      <span class="eyebrow">Bicicletaria no ABC Paulista</span>
+      <h1>Conserto, venda de bikes, <em>acessórios e peças</em></h1>
+      <p class="hero-lead">Revisão, pneu furado, freio e marcha: sua bike pronta para rodar. E bikes urbanas, de passeio e infantis para você e sua família.</p>
+      <CtaButtons />
+      <ul class="hero-badges">
+        <li><Icon name="wrench" size={22} /> <span>Oficina</span></li>
+        <li><Icon name="bike" size={22} /> <span>Bikes</span></li>
+        <li><Icon name="helmet" size={22} /> <span>Acessórios</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="O que você encontra">
+    <div class="container trust-grid">
+      <a class="trust-item" href="#oficina"><Icon name="wrench" size={34} /><div><strong>Oficina</strong><span>Conserto e revisão</span></div></a>
+      <a class="trust-item" href="#bikes"><Icon name="bike" size={34} /><div><strong>Bikes</strong><span>Urbanas, passeio e infantis</span></div></a>
+      <a class="trust-item" href="#acessorios"><Icon name="helmet" size={34} /><div><strong>Acessórios</strong><span>Capacete, cadeado, farol</span></div></a>
+      <a class="trust-item" href="#pecas"><Icon name="gear" size={34} /><div><strong>Peças</strong><span>Reposição e instalação</span></div></a>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="oficina">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Oficina</span>
+        <h2>Conserto e manutenção de bicicletas</h2>
+        <p>Da câmara furada à revisão completa. Toque em um serviço para falar com a gente no WhatsApp.</p>
+      </div>
+      <div class="services-grid">
+        {consertos.map((s) => (
+          <a class="service-card" href={wa(`Preciso de: ${s.nome}.`)} target="_blank" rel="noopener">
+            <span class="service-icon"><Icon name={s.icon} size={28} /></span>
+            <h3 class="card-title">{s.nome}</h3>
+            <p>{s.resumo}</p>
+            <span class="service-more"><Icon name="whatsapp" size={18} /> Pedir no WhatsApp</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bikes">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Venda de bicicletas</span>
+        <h2>Bikes para o dia a dia e para a criançada</h2>
+        <p>Ajudamos você a escolher o modelo e o tamanho certos, e a bike sai montada e regulada.</p>
+      </div>
+      <div class="bikes-grid">
+        {bikes.map((b) => (
+          <div class="bike-card">
+            <span class="bike-icon"><Icon name={b.icon} size={56} /></span>
+            <h3>{b.nome}</h3>
+            <p>{b.resumo}</p>
+            <a class="btn btn-wa btn-md" href={wa(`Quero saber os modelos e preços de ${b.nome.toLowerCase()}.`)} target="_blank" rel="noopener">
+              <Icon name="whatsapp" size={20} /> Ver modelos e preços
+            </a>
+          </div>
+        ))}
+      </div>
+      {
+        site.marcas.length > 0 && (
+          <p class="marcas">Marcas: {site.marcas.join(' · ')}</p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section section-dark" id="acessorios">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Acessórios</span>
+        <h2>Pedale com mais segurança e conforto</h2>
+        <p>Acessórios para a bike e para o ciclista, adulto e infantil.</p>
+      </div>
+      <div class="acc-grid">
+        {acessorios.map((a) => (
+          <div class="acc-item">
+            <Icon name={a.icon} size={30} />
+            <div><h3>{a.nome}</h3><p>{a.resumo}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pecas">
+    <div class="container pecas-grid">
+      <div class="section-head">
+        <span class="eyebrow">Peças</span>
+        <h2>Peças de reposição</h2>
+        <p>Precisa de uma peça? Vendemos avulsa ou já instalamos para você na oficina.</p>
+        <CtaButtons message="Olá! Vim pelo site da CR Bike Shop e procuro uma peça para a minha bike." size="md" />
+      </div>
+      <ul class="pecas-list">
+        {pecas.map((p) => <li><Icon name="check" size={18} /> {p}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <section class="section section-soft" id="como-funciona">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Da oficina para a rua</h2>
+      </div>
+      <div class="steps steps-light">
+        <div class="step-card">
+          <h3>Chame no WhatsApp</h3>
+          <p>Conte o problema da bike ou o que você procura. Uma foto ajuda bastante.</p>
+        </div>
+        <div class="step-card">
+          <h3>Traga a bike na loja</h3>
+          <p>Avaliamos a bike e explicamos o que precisa ser feito.</p>
+        </div>
+        <div class="step-card">
+          <h3>Bike pronta para rodar</h3>
+          <p>Consertamos, regulamos e testamos antes de entregar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="areas">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Onde estamos</span>
+        <h2>Bicicletaria no ABC Paulista</h2>
+        <p>Nossa loja fica junto com a CR Chaveiro e recebe clientes de todo o ABC.</p>
+      </div>
+      <ul class="cidades">
+        {cidades.map((c) => <li><Icon name="pin" size={16} /> {c.nome}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="duvidas">
+    <div class="container" style="max-width: 860px">
+      <div class="section-head">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <CtaBand title="Fale com a CR Bike Shop" text="Conserto, bikes, acessórios ou peças: mande uma mensagem no WhatsApp." />
+</Base>

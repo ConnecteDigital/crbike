@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { site, whatsappUrl } from '../data/site';
+
+import { cidades } from '../data/bairros';
+
+const year = new Date().getFullYear();
+const e = site.endereco;
+const enderecoTexto = [e.rua, e.bairro, e.cidade].filter(Boolean).join(', ');
+---
+
+<footer class="site-footer" id="contato">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <Logo size="lg" />
+      <p>Bicicletaria no {site.regiao}: conserto e revisão de bikes, venda de bicicletas urbanas, de passeio e infantis, acessórios e peças.</p>
+      <ul class="footer-contact">
+        <li><a href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp {site.phoneDisplay}</a></li>
+        <li><a href={site.tel}><Icon name="phone" size={18} /> Ligar {site.phoneDisplay}</a></li>
+        <li><Icon name="clock" size={18} /> {site.horario}</li>
+        {enderecoTexto && <li><Icon name="store" size={18} /> {enderecoTexto}</li>}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Na loja</h2>
+      <ul class="footer-links">
+        <li><a href="#oficina">Oficina: conserto e revisão</a></li>
+        <li><a href="#bikes">Venda de bicicletas</a></li>
+        <li><a href="#acessorios">Acessórios</a></li>
+        <li><a href="#pecas">Peças de reposição</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Clientes de todo o ABC</h2>
+      <ul class="footer-links">
+        {cidades.map((c) => <li><a href="#areas">Bicicletaria em {c.nome}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {year} {site.name}. Todos os direitos reservados.</p>
+  </div>
+</footer>
