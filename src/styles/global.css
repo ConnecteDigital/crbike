@@ -630,3 +630,24 @@ section[id], .service-group[id] { scroll-margin-top: 110px; }
 @media (max-width: 900px) { .bike-photo { margin: -20px -20px 12px; } }
 .bike-photo { aspect-ratio: 1 / 1; }
 @media (max-width: 640px) { .bike-photo { aspect-ratio: 4 / 5; } }
+/* fotos inteiras: o quadro segue o formato da própria foto (definido no HTML) */
+.is-inteira img { object-fit: cover !important; }
+
+/* todas as fotos dos cards no mesmo formato em pé (3:4), já recortadas à mão
+   para mostrar a bike e as pessoas por completo */
+.service-media, .bike-photo { aspect-ratio: 3 / 4 !important; }
+.service-media img, .bike-photo img { object-fit: cover !important; }
+@media (max-width: 700px) {
+  .service-card.has-media { grid-template-columns: 120px 1fr; }
+  .service-card.has-media .service-media { aspect-ratio: 3 / 4 !important; }
+}
+@media (max-width: 640px) {
+  .bikes-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .bike-card { padding: 16px 14px; }
+  .bike-photo { margin: -16px -14px 10px; }
+  .bike-card h3 { font-size: 1.25rem; }
+  .bike-card p { font-size: .9rem; }
+  .bike-card .btn { padding: 11px 10px; font-size: .85rem; gap: 6px; }
+}
+.txt-curto { display: none; }
+@media (max-width: 640px) { .bike-card .txt-longo { display: none; } .bike-card .txt-curto { display: inline; } }

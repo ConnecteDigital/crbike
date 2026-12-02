@@ -87,14 +87,13 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
         {consertos.map((s) => (
           <a class="service-card has-media" href={wa(`Preciso de: ${s.nome}.`)} target="_blank" rel="noopener">
             {s.foto ? (
-              <span class:list={['service-media', { 'is-inteira': s.inteira }]}>
-                {s.inteira && <img class="media-bg" src={`/fotos/${s.foto}-480.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
+              <span class="service-media">
                 <img
                   src={`/fotos/${s.foto}-480.webp`}
                   srcset={`/fotos/${s.foto}-480.webp 480w, /fotos/${s.foto}-800.webp 800w`}
                   sizes="(max-width: 700px) 140px, 300px"
                   width="480"
-                  height="360"
+                  height="640"
                   alt={`${s.nome}: serviço da ${site.name}`}
                   loading="lazy"
                   decoding="async"
@@ -125,14 +124,13 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
         {bikes.map((b) => (
           <div class="bike-card">
             {b.foto ? (
-              <span class:list={['bike-photo', { 'is-inteira': b.inteira }]}>
-                {b.inteira && <img class="media-bg" src={`/fotos/${b.foto}-480.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
+              <span class="bike-photo">
                 <img
                   src={`/fotos/${b.foto}-480.webp`}
                   srcset={`/fotos/${b.foto}-480.webp 480w, /fotos/${b.foto}-800.webp 800w`}
                   sizes="(max-width: 900px) 100vw, 300px"
                   width="480"
-                  height="360"
+                  height="640"
                   alt={`${b.nome} na ${site.name}`}
                   loading="lazy"
                   decoding="async"
@@ -145,7 +143,7 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
             <h3>{b.nome}</h3>
             <p>{b.resumo}</p>
             <a class="btn btn-wa btn-md" href={wa(`Quero saber os modelos e preços: ${b.nome.toLowerCase()}.`)} target="_blank" rel="noopener">
-              <Icon name="whatsapp" size={20} /> Ver modelos e preços
+              <Icon name="whatsapp" size={20} /> <span class="txt-longo">Ver modelos e preços</span><span class="txt-curto">Ver preços</span>
             </a>
           </div>
         ))}
