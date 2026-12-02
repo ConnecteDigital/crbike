@@ -603,3 +603,7 @@ section[id], .service-group[id] { scroll-margin-top: 110px; }
 .car-slide.car-vertical { flex-basis: auto; }
 @media (max-width: 700px) { .car-slide { height: min(520px, 125vw); } }
 .car-slide.car-retrato { aspect-ratio: 3 / 4; }
+.bike-card { overflow: hidden; }
+.bike-photo { display: block; margin: -28px -28px 14px; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-soft); align-self: stretch; }
+.bike-photo img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 900px) { .bike-photo { margin: -20px -20px 12px; aspect-ratio: 16 / 10; } }

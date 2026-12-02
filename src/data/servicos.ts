@@ -12,23 +12,23 @@ export interface Item {
 
 // Oficina: consertos e manutenção (bikes urbanas, de passeio e infantis)
 export const consertos: Item[] = [
-  { icon: 'wrench', nome: 'Revisão completa', resumo: 'Limpeza, lubrificação, regulagem de freios e marchas, aperto geral e checagem de peças.' },
+  { icon: 'wrench', foto: 'revisao-completa', pos: '50% 45%', nome: 'Revisão completa', resumo: 'Limpeza, lubrificação, regulagem de freios e marchas, aperto geral e checagem de peças.' },
   { icon: 'tire', nome: 'Pneu furado e câmara', resumo: 'Remendo ou troca de câmara de ar e troca de pneus gastos.' },
-  { icon: 'brake', nome: 'Freios', resumo: 'Regulagem e troca de sapatas, cabos e manetes. Freio que chia ou não segura.' },
+  { icon: 'brake', foto: 'freios', pos: '50% 40%', nome: 'Freios', resumo: 'Regulagem e troca de sapatas, cabos e manetes. Freio que chia ou não segura.' },
   { icon: 'gear', nome: 'Marchas e câmbio', resumo: 'Regulagem de câmbio, troca de passador e de cabos. Marcha que pula ou não entra.' },
-  { icon: 'chain', nome: 'Corrente, coroa e catraca', resumo: 'Troca da transmissão gasta, corrente que escapa ou faz barulho.' },
-  { icon: 'wheel', nome: 'Rodas e raios', resumo: 'Centragem de aro empenado, troca de raios e manutenção de cubos.' },
+  { icon: 'chain', foto: 'corrente-coroa-catraca', pos: '45% 40%', nome: 'Corrente, coroa e catraca', resumo: 'Troca da transmissão gasta, corrente que escapa ou faz barulho.' },
+  { icon: 'wheel', foto: 'rodas-e-raios', pos: '50% 55%', nome: 'Rodas e raios', resumo: 'Centragem de aro empenado, troca de raios e manutenção de cubos.' },
   { icon: 'drop', nome: 'Limpeza e lubrificação', resumo: 'Bike limpa e lubrificada roda mais leve e dura mais.' },
   { icon: 'box', nome: 'Montagem de bike', resumo: 'Montamos a bike que veio na caixa, com tudo regulado e pronto para pedalar.' },
   { icon: 'seat', nome: 'Ajustes e regulagens', resumo: 'Altura de selim e guidão, folga de direção e movimento central.' },
-  { icon: 'kid', nome: 'Bike infantil', resumo: 'Conserto de bikes de criança, instalação e ajuste de rodinhas laterais.' },
+  { icon: 'kid', foto: 'bike-infantil', pos: '50% 70%', nome: 'Bike infantil', resumo: 'Conserto de bikes de criança, instalação e ajuste de rodinhas laterais.' },
 ];
 
 // Venda de bicicletas
 export const bikes: Item[] = [
-  { icon: 'bike', nome: 'Bikes urbanas', resumo: 'Para ir ao trabalho, ao mercado e se locomover pela cidade.' },
-  { icon: 'basket', nome: 'Bikes de passeio', resumo: 'Confortáveis, com posição mais ereta. Ótimas para lazer e para quem está voltando a pedalar.' },
-  { icon: 'kid', nome: 'Bikes infantis', resumo: 'Para todas as idades, com ou sem rodinhas. Ajudamos a escolher o aro certo para a criança.' },
+  { icon: 'bike', foto: 'venda-urbana', pos: '50% 60%', nome: 'Bikes urbanas', resumo: 'Para ir ao trabalho, ao mercado e se locomover pela cidade.' },
+  { icon: 'basket', foto: 'venda-passeio', pos: '50% 6%', nome: 'Bikes de passeio', resumo: 'Confortáveis, com posição mais ereta. Ótimas para lazer e para quem está voltando a pedalar.' },
+  { icon: 'kid', foto: 'venda-infantil', pos: '50% 60%', nome: 'Bikes infantis', resumo: 'Para todas as idades, com ou sem rodinhas. Ajudamos a escolher o aro certo para a criança.' },
 ];
 
 // Acessórios

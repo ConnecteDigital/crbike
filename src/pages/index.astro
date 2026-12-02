@@ -123,7 +123,23 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
       <div class="bikes-grid">
         {bikes.map((b) => (
           <div class="bike-card">
-            <span class="bike-icon"><Icon name={b.icon} size={56} /></span>
+            {b.foto ? (
+              <span class="bike-photo">
+                <img
+                  src={`/fotos/${b.foto}-480.webp`}
+                  srcset={`/fotos/${b.foto}-480.webp 480w, /fotos/${b.foto}-800.webp 800w`}
+                  sizes="(max-width: 900px) 100vw, 360px"
+                  width="480"
+                  height="360"
+                  alt={`${b.nome} à venda na ${site.name}`}
+                  loading="lazy"
+                  decoding="async"
+                  style={b.pos ? `object-position:${b.pos}` : undefined}
+                />
+              </span>
+            ) : (
+              <span class="bike-icon"><Icon name={b.icon} size={56} /></span>
+            )}
             <h3>{b.nome}</h3>
             <p>{b.resumo}</p>
             <a class="btn btn-wa btn-md" href={wa(`Quero saber os modelos e preços de ${b.nome.toLowerCase()}.`)} target="_blank" rel="noopener">
