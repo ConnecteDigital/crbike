@@ -19,7 +19,7 @@ export const consertos: Item[] = [
   { icon: 'chain', foto: 'corrente-coroa-catraca', nome: 'Corrente, coroa e catraca', resumo: 'Troca da transmissão gasta, corrente que escapa ou faz barulho.' },
   { icon: 'wheel', foto: 'rodas-e-raios', nome: 'Rodas e raios', resumo: 'Centragem de aro empenado, troca de raios e manutenção de cubos.' },
   { icon: 'drop', foto: 'limpeza-e-lubrificacao', nome: 'Limpeza e lubrificação', resumo: 'Bike limpa e lubrificada roda mais leve e dura mais.' },
-  { icon: 'box', nome: 'Montagem de bike', resumo: 'Montamos a bike que veio na caixa, com tudo regulado e pronto para pedalar.' },
+  { icon: 'box', foto: 'montagem-de-bike', nome: 'Montagem de bike', resumo: 'Montamos a bike que veio na caixa, com tudo regulado e pronto para pedalar.' },
   { icon: 'seat', foto: 'ajustes-e-regulagens', nome: 'Ajustes e regulagens', resumo: 'Altura de selim e guidão, folga de direção e movimento central.' },
   { icon: 'kid', foto: 'bike-infantil', nome: 'Bike infantil', resumo: 'Conserto de bikes de criança, instalação e ajuste de rodinhas laterais.' },
 ];
