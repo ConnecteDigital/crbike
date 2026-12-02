@@ -15,11 +15,13 @@ export const galeria: Midia[] = [
   { tipo: 'foto', arquivo: 'cliente-bike-vermelha', legenda: 'Bike nova entregue, pronta para rodar', vertical: true },
   { tipo: 'video', arquivo: 'vitrine-de-bikes', legenda: 'Bikes à venda na loja', vertical: true },
   { tipo: 'foto', arquivo: 'cliente-bike-azul', legenda: 'Cliente aprovou a bike nova', vertical: true },
+  { tipo: 'foto', arquivo: 'cliente-bike-vermelha-adulto', legenda: 'Bike para o dia a dia, com marchas', vertical: true },
   { tipo: 'foto', arquivo: 'primeira-bike', legenda: 'A primeira bike, com rodinhas e cestinha', vertical: true },
   { tipo: 'foto', arquivo: 'bike-roxa-personalizada', legenda: 'Bike personalizada com aros e pneus roxos', vertical: true },
   { tipo: 'video', arquivo: 'bike-personalizada', legenda: 'Bike personalizada montada na oficina', vertical: true },
   { tipo: 'foto', arquivo: 'cliente-bike-viking', legenda: 'Joinha de cliente satisfeito', vertical: true },
   { tipo: 'foto', arquivo: 'cliente-bike-preta-aro-26', legenda: 'Bike de marcha pronta para o dia a dia', vertical: true },
+  { tipo: 'foto', arquivo: 'cliente-bike-raio', legenda: 'Bike aro 26 com freio a disco', vertical: true },
   { tipo: 'video', arquivo: 'detalhes-da-bike', legenda: 'Detalhes: transmissão, freio a disco e suspensão', vertical: true },
   { tipo: 'foto', arquivo: 'cliente-bike-preta-2', legenda: 'Mais um cliente atendido na loja', vertical: true },
 ];
