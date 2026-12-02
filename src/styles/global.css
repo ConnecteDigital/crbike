@@ -542,3 +542,12 @@ section[id], .service-group[id] { scroll-margin-top: 110px; }
 .btn-call { color: var(--dark-900); border-color: var(--dark-900); }
 .bike-icon { color: var(--brand-500); }
 .acc-item svg { color: var(--brand-500); }
+
+/* botão Ligar em vermelho (cor da logo) */
+.btn-call,
+.hero .btn-call,
+.cta-band .btn-call,
+.side-card .btn-call { background: var(--m-red); color: #fff; border-color: var(--m-red); box-shadow: 0 10px 24px -10px rgba(227, 38, 43, .8); }
+.btn-call:hover,
+.hero .btn-call:hover,
+.cta-band .btn-call:hover { background: #c51e23; border-color: #c51e23; }
