@@ -14,14 +14,14 @@ const { itens } = Astro.props;
   <div class="car-track" tabindex="0" aria-label="Fotos e vídeos da loja">
     {
       itens.map((m, i) => (
-        <figure class:list={['car-slide', { 'car-vertical': m.tipo === 'video' && m.vertical }]} data-index={i}>
+        <figure class:list={['car-slide', { 'car-vertical': m.tipo === 'video' && m.vertical, 'car-retrato': m.tipo === 'foto' && m.vertical }]} data-index={i}>
           {m.tipo === 'foto' ? (
             <img
               src={`/galeria/${m.arquivo}-640.webp`}
               srcset={`/galeria/${m.arquivo}-640.webp 640w, /galeria/${m.arquivo}-1280.webp 1280w`}
-              sizes="(max-width: 700px) 86vw, 560px"
-              width="1280"
-              height="960"
+              sizes={m.vertical ? '(max-width: 700px) 70vw, 360px' : '(max-width: 700px) 86vw, 560px'}
+              width={m.vertical ? 960 : 1280}
+              height={m.vertical ? 1280 : 960}
               alt={m.legenda}
               loading={i < 2 ? 'eager' : 'lazy'}
               decoding="async"

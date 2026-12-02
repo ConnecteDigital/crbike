@@ -3,13 +3,18 @@
 // Vídeo: public/galeria/<arquivo>.mp4 e capa public/galeria/<arquivo>.webp
 // Enquanto a lista estiver vazia, a seção não aparece no site.
 export type Midia =
-  | { tipo: 'foto'; arquivo: string; legenda: string }
+  | { tipo: 'foto'; arquivo: string; legenda: string; vertical?: boolean }
   | { tipo: 'video'; arquivo: string; legenda: string; vertical?: boolean };
 
 export const galeria: Midia[] = [
   { tipo: 'video', arquivo: 'tour-pela-loja', legenda: 'Tour pela loja: fachada, peças, oficina e bikes', vertical: true },
+  { tipo: 'foto', arquivo: 'oficina-mtb', legenda: 'Mountain bike full suspension na oficina', vertical: true },
+  { tipo: 'foto', arquivo: 'cliente-bike-preta', legenda: 'Mais um cliente saindo de bike nova', vertical: true },
   { tipo: 'video', arquivo: 'galpao-estoque', legenda: 'Nosso galpão: estoque de bicicletas', vertical: true },
+  { tipo: 'foto', arquivo: 'cliente-bike-vermelha', legenda: 'Bike nova entregue, pronta para rodar', vertical: true },
+  { tipo: 'foto', arquivo: 'cliente-bike-azul', legenda: 'Cliente aprovou a bike nova', vertical: true },
   { tipo: 'video', arquivo: 'vitrine-de-bikes', legenda: 'Bikes à venda na loja', vertical: true },
+  { tipo: 'foto', arquivo: 'primeira-bike', legenda: 'A primeira bike, com rodinhas e cestinha', vertical: true },
   { tipo: 'video', arquivo: 'bike-personalizada', legenda: 'Bike personalizada montada na oficina', vertical: true },
   { tipo: 'video', arquivo: 'detalhes-da-bike', legenda: 'Detalhes: transmissão, freio a disco e suspensão', vertical: true },
 ];

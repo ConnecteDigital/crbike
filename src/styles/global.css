@@ -602,3 +602,4 @@ section[id], .service-group[id] { scroll-margin-top: 110px; }
 .car-slide { flex: 0 0 auto; height: clamp(300px, 56vw, 460px); width: auto; max-width: 86vw; }
 .car-slide.car-vertical { flex-basis: auto; }
 @media (max-width: 700px) { .car-slide { height: min(520px, 125vw); } }
+.car-slide.car-retrato { aspect-ratio: 3 / 4; }
