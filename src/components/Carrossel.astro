@@ -56,16 +56,20 @@ const { itens } = Astro.props;
     root.querySelector('[data-prev]')?.addEventListener('click', () => track.scrollBy({ left: -passo(), behavior: 'smooth' }));
     root.querySelector('[data-next]')?.addEventListener('click', () => track.scrollBy({ left: passo(), behavior: 'smooth' }));
 
-    // contador e pausa dos vídeos que saem da tela
+    // contador (primeiro item visível) e pausa dos vídeos que saem da tela
+    const atualizar = () => {
+      const fim = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      const i = fim ? slides.length - 1 : Math.round(track.scrollLeft / passo());
+      if (atual) atual.textContent = String(Math.min(slides.length, i + 1));
+    };
+    let t: number | undefined;
+    track.addEventListener('scroll', () => {
+      clearTimeout(t);
+      t = window.setTimeout(atualizar, 80);
+    }, { passive: true });
     const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          const el = e.target as HTMLElement;
-          if (e.isIntersecting && e.intersectionRatio > 0.6 && atual) atual.textContent = String(Number(el.dataset.index) + 1);
-          if (!e.isIntersecting) el.querySelector('video')?.pause();
-        });
-      },
-      { root: track, threshold: [0, 0.6] },
+      (entries) => entries.forEach((e) => { if (!e.isIntersecting) e.target.querySelector('video')?.pause(); }),
+      { root: track, threshold: 0 },
     );
     slides.forEach((s) => io.observe(s));
 
