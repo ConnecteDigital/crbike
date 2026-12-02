@@ -13,14 +13,14 @@ export interface Item {
 // Oficina: consertos e manutenção (bikes urbanas, de passeio e infantis)
 export const consertos: Item[] = [
   { icon: 'wrench', foto: 'revisao-completa', nome: 'Revisão completa', resumo: 'Limpeza, lubrificação, regulagem de freios e marchas, aperto geral e checagem de peças.' },
-  { icon: 'tire', nome: 'Pneu furado e câmara', resumo: 'Remendo ou troca de câmara de ar e troca de pneus gastos.' },
+  { icon: 'tire', foto: 'pneu-e-camara', nome: 'Pneu furado e câmara', resumo: 'Remendo ou troca de câmara de ar e troca de pneus gastos.' },
   { icon: 'brake', foto: 'freios', nome: 'Freios', resumo: 'Regulagem e troca de sapatas, cabos e manetes. Freio que chia ou não segura.' },
   { icon: 'gear', foto: 'marchas-e-cambio', nome: 'Marchas e câmbio', resumo: 'Regulagem de câmbio, troca de passador e de cabos. Marcha que pula ou não entra.' },
   { icon: 'chain', foto: 'corrente-coroa-catraca', nome: 'Corrente, coroa e catraca', resumo: 'Troca da transmissão gasta, corrente que escapa ou faz barulho.' },
   { icon: 'wheel', foto: 'rodas-e-raios', nome: 'Rodas e raios', resumo: 'Centragem de aro empenado, troca de raios e manutenção de cubos.' },
-  { icon: 'drop', nome: 'Limpeza e lubrificação', resumo: 'Bike limpa e lubrificada roda mais leve e dura mais.' },
+  { icon: 'drop', foto: 'limpeza-e-lubrificacao', nome: 'Limpeza e lubrificação', resumo: 'Bike limpa e lubrificada roda mais leve e dura mais.' },
   { icon: 'box', nome: 'Montagem de bike', resumo: 'Montamos a bike que veio na caixa, com tudo regulado e pronto para pedalar.' },
-  { icon: 'seat', nome: 'Ajustes e regulagens', resumo: 'Altura de selim e guidão, folga de direção e movimento central.' },
+  { icon: 'seat', foto: 'ajustes-e-regulagens', nome: 'Ajustes e regulagens', resumo: 'Altura de selim e guidão, folga de direção e movimento central.' },
   { icon: 'kid', foto: 'bike-infantil', nome: 'Bike infantil', resumo: 'Conserto de bikes de criança, instalação e ajuste de rodinhas laterais.' },
 ];
 
