@@ -661,3 +661,29 @@ section[id], .service-group[id] { scroll-margin-top: 110px; }
 @media (max-width: 900px) { .bikes-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .bike-photo { margin: -16px -14px 10px !important; } .bike-card { padding: 16px 14px; } }
 @media (max-width: 1450px) and (min-width: 1201px) { .bike-card .txt-longo { display: none; } .bike-card .txt-curto { display: inline; } }
+
+/* venda: 4 cards de novo */
+.bikes-grid { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1100px) { .bikes-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* acessórios e roupas */
+.roupas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 40px; }
+.roupa-card { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #fff; color: var(--ink); text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.roupa-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -16px rgba(0,0,0,.6); }
+.roupa-photo { display: block; aspect-ratio: 1 / 1; background: #fff; overflow: hidden; }
+.roupa-photo img { width: 100%; height: 100%; object-fit: cover; }
+.roupa-info { display: flex; flex-direction: column; flex: 1; padding: 16px; }
+.roupa-info h3 { font-size: 1.35rem; margin: 0 0 4px; color: var(--ink); }
+.roupa-info p { color: var(--ink-soft); font-size: .95rem; margin: 0; flex: 1; }
+.roupa-info .btn-card { margin-top: 14px; }
+.acc-sub { color: #fff; font-size: 1.6rem; text-transform: uppercase; margin: 0 0 16px; }
+@media (max-width: 1000px) { .roupas-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .roupas-grid { gap: 12px; }
+  .roupa-info { padding: 12px; }
+  .roupa-info h3 { font-size: 1.15rem; }
+  .roupa-info p { font-size: .88rem; }
+  .roupa-info .btn-card { padding: 10px 8px; font-size: .85rem; gap: 6px; }
+  .roupa-card .txt-longo { display: none; } .roupa-card .txt-curto { display: inline; }
+}
+@media (max-width: 1450px) and (min-width: 1001px) { .roupa-card .txt-longo { display: none; } .roupa-card .txt-curto { display: inline; } }

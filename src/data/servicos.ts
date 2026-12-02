@@ -12,17 +12,17 @@ export interface Item {
 
 // Oficina: consertos e manutenção (bikes urbanas, de passeio e infantis)
 export const consertos: Item[] = [
-  { icon: 'wrench', foto: 'reforma-geral', nome: 'Reforma geral de bike', resumo: 'Sua bike antiga de volta à ativa: revisão completa, troca das peças gastas e tudo regulado.' },
   { icon: 'wrench', foto: 'revisao-completa', nome: 'Revisão completa', resumo: 'Limpeza, lubrificação, regulagem de freios e marchas, aperto geral e checagem de peças.' },
+  { icon: 'wrench', foto: 'reforma-geral', nome: 'Conserto e reforma geral', resumo: 'Sua bike parada ou antiga de volta à ativa: conserto, troca das peças gastas e tudo regulado.' },
+  { icon: 'chain', foto: 'corrente-coroa-catraca', nome: 'Corrente, coroa e catraca', resumo: 'Troca da transmissão gasta, corrente que escapa ou faz barulho.' },
+  { icon: 'tag', foto: 'quadros-pronta-entrega', nome: 'Quadros a pronta entrega', resumo: 'Quadros de vários modelos e cores na loja. Montamos a bike do seu jeito, com as peças que você escolher.' },
   { icon: 'tire', foto: 'pneu-e-camara', nome: 'Pneu furado e câmara', resumo: 'Remendo ou troca de câmara de ar e troca de pneus gastos.' },
   { icon: 'brake', foto: 'freios', nome: 'Freios', resumo: 'Regulagem e troca de sapatas, cabos e manetes. Freio que chia ou não segura.' },
   { icon: 'gear', foto: 'marchas-e-cambio', nome: 'Marchas e câmbio', resumo: 'Regulagem de câmbio, troca de passador e de cabos. Marcha que pula ou não entra.' },
-  { icon: 'chain', foto: 'corrente-coroa-catraca', nome: 'Corrente, coroa e catraca', resumo: 'Troca da transmissão gasta, corrente que escapa ou faz barulho.' },
   { icon: 'wheel', foto: 'rodas-e-raios', nome: 'Rodas e pneus', resumo: 'Aros, pneus e câmaras novos, centragem de aro empenado, troca de raios e manutenção de cubos.' },
   { icon: 'drop', foto: 'limpeza-e-lubrificacao', nome: 'Limpeza e lubrificação', resumo: 'Bike limpa e lubrificada roda mais leve e dura mais.' },
   { icon: 'box', foto: 'montagem-de-bike', nome: 'Montagem de bike', resumo: 'Montamos a bike que veio na caixa, com tudo regulado e pronto para pedalar.' },
   { icon: 'seat', foto: 'ajustes-e-regulagens', nome: 'Ajustes e regulagens', resumo: 'Altura de selim e guidão, folga de direção e movimento central.' },
-  { icon: 'kid', foto: 'bike-infantil', nome: 'Bike infantil', resumo: 'Conserto de bikes de criança, instalação e ajuste de rodinhas laterais.' },
 ];
 
 // Venda de bicicletas
@@ -31,12 +31,18 @@ export const bikes: Item[] = [
   { icon: 'basket', foto: 'venda-passeio', nome: 'Bikes de passeio', resumo: 'Confortáveis, com posição mais ereta. Ótimas para lazer e para quem está voltando a pedalar.' },
   { icon: 'kid', foto: 'venda-infantil', nome: 'Bikes infantis', resumo: 'Para todas as idades, com ou sem rodinhas. Ajudamos a escolher o aro certo para a criança.' },
   { icon: 'bike', foto: 'venda-premium', nome: 'Bikes premium', resumo: 'Mountain bikes de alto nível, com freio a disco hidráulico, suspensão e aro 29.' },
-  { icon: 'tag', foto: 'quadros-pronta-entrega', nome: 'Quadros a pronta entrega', resumo: 'Quadros de vários modelos e cores na loja, para montar a bike do seu jeito.' },
 ];
 
-// Acessórios
+// Roupas e acessórios com foto (cards grandes)
+export const roupas: Item[] = [
+  { icon: 'tag', foto: 'roupa-conjunto', nome: 'Conjuntos de ciclismo', resumo: 'Camisa e bermuda ou bretelle, em várias cores e tamanhos.' },
+  { icon: 'tag', foto: 'roupa-camisa', nome: 'Camisas de ciclismo', resumo: 'Tecido leve, que seca rápido, com zíper e bolsos nas costas.' },
+  { icon: 'seat', foto: 'roupa-bermuda-gel', nome: 'Bermudas com forro em gel', resumo: 'Mais conforto no selim, para pedalar por mais tempo.' },
+  { icon: 'helmet', foto: 'acc-capacetes', nome: 'Capacetes', resumo: 'Adulto e infantil, de várias cores e tamanhos.' },
+];
+
+// Demais acessórios (lista com ícones)
 export const acessorios: Item[] = [
-  { icon: 'helmet', nome: 'Capacetes', resumo: 'Adulto e infantil.' },
   { icon: 'lock', nome: 'Cadeados e travas', resumo: 'Para deixar a bike presa com segurança.' },
   { icon: 'light', nome: 'Faróis e lanternas', resumo: 'Para ver e ser visto à noite.' },
   { icon: 'bell', nome: 'Campainhas e retrovisores', resumo: 'Mais segurança no trânsito.' },
@@ -44,6 +50,7 @@ export const acessorios: Item[] = [
   { icon: 'pump', nome: 'Bombas de ar', resumo: 'Mantenha o pneu sempre calibrado.' },
   { icon: 'drop', nome: 'Garrafas e suportes', resumo: 'Hidratação durante o pedal.' },
   { icon: 'kid', nome: 'Rodinhas laterais', resumo: 'Para quem está aprendendo.' },
+  { icon: 'shield', nome: 'Luvas e óculos', resumo: 'Proteção e aderência no pedal.' },
 ];
 
 // Peças de reposição

@@ -5,7 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import FaqList from '../components/FaqList.astro';
 import Icon from '../components/Icon.astro';
 import { site, whatsappUrl } from '../data/site';
-import { consertos, bikes, acessorios, pecas } from '../data/servicos';
+import { consertos, bikes, roupas, acessorios, pecas } from '../data/servicos';
 import { cidades } from '../data/bairros';
 import { galeria } from '../data/galeria';
 import Carrossel from '../components/Carrossel.astro';
@@ -61,7 +61,7 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
       <ul class="hero-badges">
         <li><Icon name="wrench" size={22} /> <span>Oficina</span></li>
         <li><Icon name="bike" size={22} /> <span>Bikes</span></li>
-        <li><Icon name="helmet" size={22} /> <span>Acessórios</span></li>
+        <li><Icon name="helmet" size={22} /> <span>Acessórios e roupas</span></li>
       </ul>
     </div>
   </section>
@@ -71,7 +71,7 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
     <div class="container trust-grid">
       <a class="trust-item" href="#oficina"><Icon name="wrench" size={34} /><div><strong>Oficina</strong><span>Conserto e revisão</span></div></a>
       <a class="trust-item" href="#bikes"><Icon name="bike" size={34} /><div><strong>Bikes</strong><span>Urbanas, passeio e infantis</span></div></a>
-      <a class="trust-item" href="#acessorios"><Icon name="helmet" size={34} /><div><strong>Acessórios</strong><span>Capacete, cadeado, farol</span></div></a>
+      <a class="trust-item" href="#acessorios"><Icon name="helmet" size={34} /><div><strong>Acessórios</strong><span>Roupas, capacetes e mais</span></div></a>
       <a class="trust-item" href="#pecas"><Icon name="gear" size={34} /><div><strong>Peças</strong><span>Reposição e instalação</span></div></a>
     </div>
   </section>
@@ -159,10 +159,34 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
   <section class="section section-dark" id="acessorios">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Acessórios</span>
+        <span class="eyebrow">Acessórios e roupas</span>
         <h2>Pedale com mais segurança e conforto</h2>
-        <p>Acessórios para a bike e para o ciclista, adulto e infantil.</p>
+        <p>Roupas de ciclismo, capacetes e acessórios para a bike e para o ciclista, adulto e infantil.</p>
       </div>
+      <div class="roupas-grid">
+        {roupas.map((r) => (
+          <a class="roupa-card" href={wa(`Quero ver: ${r.nome.toLowerCase()}.`)} target="_blank" rel="noopener">
+            <span class="roupa-photo">
+              <img
+                src={`/fotos/${r.foto}-480.webp`}
+                srcset={`/fotos/${r.foto}-480.webp 480w, /fotos/${r.foto}-800.webp 800w`}
+                sizes="(max-width: 640px) 50vw, 280px"
+                width="480"
+                height="480"
+                alt={`${r.nome} na ${site.name}`}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span class="roupa-info">
+              <h3>{r.nome}</h3>
+              <p>{r.resumo}</p>
+              <span class="btn btn-wa btn-card"><Icon name="whatsapp" size={20} /> <span class="txt-longo">Ver modelos e preços</span><span class="txt-curto">Ver preços</span></span>
+            </span>
+          </a>
+        ))}
+      </div>
+      <h3 class="acc-sub">Outros acessórios</h3>
       <div class="acc-grid">
         {acessorios.map((a) => (
           <div class="acc-item">
