@@ -694,3 +694,6 @@ section[id], .service-group[id] { scroll-margin-top: 110px; }
 .hero-home::before { background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.7) 100%) !important; z-index: -1; }
 .hero-home .hero-center h1, .hero-home .hero-center .hero-lead, .hero-home .eyebrow { text-shadow: 0 2px 12px rgba(0,0,0,.6); }
 .hero-lead strong { color: #fff; }
+/* nome ao lado da logo: "Galpão" pequeno em cima, como na logo */
+.logo-text { display: flex; flex-direction: column; line-height: .95; }
+.logo-galpao { font-size: .62em; letter-spacing: .14em; color: var(--accent); margin-bottom: 2px; }

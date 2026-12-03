@@ -19,5 +19,12 @@ const px = size === 'lg' ? 140 : 52;
     loading={size === 'lg' ? 'lazy' : 'eager'}
     decoding="async"
   />
-  {showName && <span class="logo-text">{site.name}</span>}
+  {
+    showName && (
+      <span class="logo-text">
+        <span class="logo-galpao">Galpão</span>
+        <span>{site.name}</span>
+      </span>
+    )
+  }
 </span>
