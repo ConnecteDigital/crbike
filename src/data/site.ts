@@ -2,7 +2,7 @@
 import { SITE_URL } from './url.mjs';
 
 // Formato: 55 + DDD + número, só dígitos
-const PHONE_DIGITS = '5511977357955';
+const PHONE_DIGITS = '5511962173524';
 
 export const site = {
   name: 'CR Bike Shop',
@@ -10,7 +10,7 @@ export const site = {
   regiao: 'ABC Paulista',
   state: 'SP',
   phoneDigits: PHONE_DIGITS,
-  // Exibição: (11) 97735-7955
+  // Exibição: (11) 96217-3524
   phoneDisplay: `(${PHONE_DIGITS.slice(2, 4)}) ${PHONE_DIGITS.slice(4, 9)}-${PHONE_DIGITS.slice(9)}`,
   tel: `tel:+${PHONE_DIGITS}`,
   horario: 'Atendimento em horário comercial',
