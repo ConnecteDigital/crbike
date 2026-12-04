@@ -16,16 +16,20 @@ export const site = {
   horario: 'Atendimento em horário comercial',
   // Endereço da loja (mesmo do CR Chaveiro). Deixe vazio ('') até o cliente confirmar.
   endereco: {
-    rua: '',
+    rua: 'Rua dos Vianas, 2929A',
     bairro: '',
-    cidade: '',
-    cep: '',
+    cidade: 'São Bernardo do Campo',
+    cep: '09761-000',
   },
   // Marcas vendidas na loja (aparecem no site quando preenchidas). Ex.: ['Caloi', 'Houston']
   marcas: [] as string[],
   description:
     'Vendas e consertos de bike, acessórios e peças no ABC Paulista desde 1999. Lavagem e revisão com sistema leva e traz: buscamos e entregamos a sua bike em casa.',
 };
+
+// Endereço em uma linha e link do Google Maps
+export const enderecoLinha = `${site.endereco.rua} - ${site.endereco.cidade} - SP, ${site.endereco.cep}`;
+export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(enderecoLinha)}`;
 
 export const DEFAULT_WHATSAPP_MESSAGE = 'Olá! Vim pelo site da CR Bike Shop.';
 

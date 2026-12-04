@@ -697,3 +697,13 @@ section[id], .service-group[id] { scroll-margin-top: 110px; }
 /* nome ao lado da logo: "Galpão" pequeno em cima, como na logo */
 .logo-text { display: flex; flex-direction: column; line-height: .95; }
 .logo-galpao { font-size: .62em; letter-spacing: .14em; color: var(--accent); margin-bottom: 2px; }
+
+/* endereço no topo (abre o Google Maps) */
+.hero-endereco {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 9px 16px; border-radius: 999px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); color: #fff; text-decoration: none;
+  font-weight: 600; font-size: .95rem; text-align: left;
+}
+.hero-endereco svg { color: var(--accent); flex: none; }
+.hero-endereco:hover { background: rgba(255,255,255,.14); }
+@media (max-width: 600px) { .hero-endereco { width: 100%; max-width: 360px; justify-content: center; font-size: .85rem; border-radius: 14px; padding: 10px 12px; } }

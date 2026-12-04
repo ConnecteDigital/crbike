@@ -4,7 +4,7 @@ import CtaButtons from '../components/CtaButtons.astro';
 import CtaBand from '../components/CtaBand.astro';
 import FaqList from '../components/FaqList.astro';
 import Icon from '../components/Icon.astro';
-import { site, whatsappUrl } from '../data/site';
+import { site, whatsappUrl, enderecoLinha, mapsUrl } from '../data/site';
 import { consertos, bikes, roupas, acessorios, pecas } from '../data/servicos';
 import { cidades } from '../data/bairros';
 import { galeria } from '../data/galeria';
@@ -43,7 +43,7 @@ const faq = [
   },
   {
     q: 'Onde fica a loja?',
-    a: `A ${site.name} fica na mesma loja da CR Chaveiro, no ${site.regiao}. Chame no WhatsApp para receber a localização.`,
+    a: `A ${site.name} fica na ${enderecoLinha}. Atendemos clientes de todo o ${site.regiao}, e com o leva e traz buscamos a bike na sua casa.`,
   },
 ];
 
@@ -85,6 +85,9 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
         <li><Icon name="wrench" size={22} /> <span>Oficina</span></li>
         <li><Icon name="bike" size={22} /> <span>Bikes</span></li>
       </ul>
+      <a class="hero-endereco" href={mapsUrl} target="_blank" rel="noopener">
+        <Icon name="pin" size={20} /> <span>{enderecoLinha}</span>
+      </a>
     </div>
   </section>
 
@@ -295,7 +298,7 @@ const wa = (texto: string) => whatsappUrl(`Olá! Vim pelo site da CR Bike Shop. 
       <div class="section-head">
         <span class="eyebrow">Onde estamos</span>
         <h2>Bicicletaria no ABC Paulista</h2>
-        <p>Nossa loja fica junto com a CR Chaveiro e recebe clientes de todo o ABC.</p>
+        <p>Nossa loja fica na {enderecoLinha} e recebe clientes de todo o ABC. <a href={mapsUrl} target="_blank" rel="noopener">Ver no mapa</a></p>
       </div>
       <ul class="cidades">
         {cidades.map((c) => <li><Icon name="pin" size={16} /> {c.nome}</li>)}
