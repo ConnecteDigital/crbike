@@ -14,7 +14,7 @@ export interface Item {
 export const consertos: Item[] = [
   { icon: 'wrench', foto: 'revisao-completa', nome: 'Revisão completa', resumo: 'Limpeza, lubrificação, regulagem de freios e marchas, aperto geral e checagem de peças.' },
   { icon: 'wrench', foto: 'reforma-geral', nome: 'Conserto e reforma geral', resumo: 'Sua bike parada ou antiga de volta à ativa: conserto, troca das peças gastas e tudo regulado.' },
-  { icon: 'chain', foto: 'corrente-coroa-catraca', nome: 'Corrente, coroa e catraca', resumo: 'Troca da transmissão gasta, corrente que escapa ou faz barulho.' },
+  { icon: 'chain', foto: 'corrente-coroa-catraca', nome: 'Lubrificação premium', resumo: 'Limpeza profunda e lubrificação da corrente, coroa e catraca com produtos de alta performance: pedal mais leve e silencioso.' },
   { icon: 'tag', foto: 'quadros-pronta-entrega', nome: 'Quadros a pronta entrega', resumo: 'Quadros de vários modelos e cores na loja. Montamos a bike do seu jeito, com as peças que você escolher.' },
   { icon: 'tire', foto: 'conserto-de-pneu', nome: 'Conserto de pneu', resumo: 'Pneu furado, rasgado ou gasto: consertamos ou trocamos o pneu e deixamos calibrado.' },
   { icon: 'tire', foto: 'camara-de-ar', nome: 'Conserto de câmara de ar', resumo: 'Remendo ou troca da câmara de ar, com teste de vazamento antes de entregar.' },
