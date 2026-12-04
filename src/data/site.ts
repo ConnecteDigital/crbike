@@ -16,7 +16,7 @@ export const site = {
   horario: 'Atendimento em horário comercial',
   // Endereço da loja (mesmo do CR Chaveiro). Deixe vazio ('') até o cliente confirmar.
   endereco: {
-    rua: 'Rua dos Vianas, 2929A',
+    rua: 'Rua dos Vianas, 2931',
     bairro: '',
     cidade: 'São Bernardo do Campo',
     cep: '09761-000',
