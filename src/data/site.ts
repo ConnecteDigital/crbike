@@ -38,4 +38,6 @@ export function whatsappUrl(message: string = DEFAULT_WHATSAPP_MESSAGE) {
 }
 
 // Contêiner do Google Tag Manager (ex.: 'GTM-XXXXXXX'). Vazio = sem rastreamento instalado.
-export const gtmId = 'GTM-W7CKWQFQ';
+// Contêineres do Google Tag Manager carregados em todas as páginas:
+// GTM-W7CKWQFQ (enviado junto com o Google Ads) e GTM-P59JZ6WM (contêiner do GTM)
+export const gtmIds = ['GTM-W7CKWQFQ', 'GTM-P59JZ6WM'];

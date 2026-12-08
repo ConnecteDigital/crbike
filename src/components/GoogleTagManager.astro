@@ -1,7 +1,7 @@
 ---
 // Google Tag Manager. "head" vai no topo do <head>; "body" logo após a abertura do <body>.
-// Enquanto gtmId estiver vazio em src/data/site.ts, nada é inserido.
-import { gtmId } from '../data/site';
+// Carrega todos os contêineres listados em gtmIds (src/data/site.ts). Lista vazia = sem rastreamento.
+import { gtmIds } from '../data/site';
 
 interface Props {
   part: 'head' | 'body';
@@ -11,35 +11,34 @@ const { part } = Astro.props;
 ---
 
 {
-  gtmId && part === 'head' && (
-    <script is:inline define:vars={{ gtmId }}>
+  gtmIds.length > 0 && part === 'head' && (
+    <script is:inline define:vars={{ gtmIds }}>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
       gtag('js', new Date());
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, 'script', 'dataLayer', gtmId);
+      gtmIds.forEach(function (i) {
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l != 'dataLayer' ? '&l=' + l : '';
+          j.async = true;
+          j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+          f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', i);
+      });
     </script>
   )
 }
 {
-  gtmId && part === 'body' && (
+  gtmIds.length > 0 && part === 'body' && (
     <noscript>
-      <iframe
-        src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
-        height="0"
-        width="0"
-        style="display:none;visibility:hidden"
-      />
+      {gtmIds.map((id) => (
+        <iframe src={`https://www.googletagmanager.com/ns.html?id=${id}`} height="0" width="0" style="display:none;visibility:hidden" />
+      ))}
     </noscript>
   )
 }
