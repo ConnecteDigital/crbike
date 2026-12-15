@@ -28,10 +28,10 @@ export const consertos: Item[] = [
 
 // Venda de bicicletas
 export const bikes: Item[] = [
-  { icon: 'bike', foto: 'venda-urbana', nome: 'Bikes urbanas', resumo: 'Para ir ao trabalho, ao mercado e se locomover pela cidade.' },
-  { icon: 'basket', foto: 'venda-passeio', nome: 'Bikes de passeio', resumo: 'Confortáveis, com posição mais ereta. Ótimas para lazer e para quem está voltando a pedalar.' },
-  { icon: 'kid', foto: 'venda-infantil', nome: 'Bikes infantis', resumo: 'Para todas as idades, com ou sem rodinhas. Ajudamos a escolher o aro certo para a criança.' },
-  { icon: 'bike', foto: 'venda-premium', nome: 'Bikes premium', resumo: 'Mountain bikes de alto nível, com freio a disco hidráulico, suspensão e aro 29.' },
+  { icon: 'bike', foto: 'venda-urbana', nome: 'Bicicleta urbana', resumo: 'Para ir ao trabalho, ao mercado e se locomover pela cidade.' },
+  { icon: 'basket', foto: 'venda-passeio', nome: 'Bicicleta de passeio', resumo: 'Confortáveis, com posição mais ereta. Ótimas para lazer e para quem está voltando a pedalar.' },
+  { icon: 'kid', foto: 'venda-infantil', nome: 'Bicicleta infantil', resumo: 'Para todas as idades, com ou sem rodinhas. Ajudamos a escolher o aro certo para a criança.' },
+  { icon: 'bike', foto: 'venda-premium', nome: 'Bicicleta aro 29 premium', resumo: 'Bicicleta aro 29 com freio a disco hidráulico e suspensão, para trilha e cidade. Consulte modelos e preços no WhatsApp.' },
 ];
 
 // Roupas e acessórios com foto (cards grandes)
